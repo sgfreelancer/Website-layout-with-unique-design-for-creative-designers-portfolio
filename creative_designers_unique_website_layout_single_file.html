@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creative Designer — Portfolio</title>
+  <meta name="description" content="A unique, modern one-page layout for creative designers with subtle animations and an expressive portfolio grid." />
+  <style>
+    :root{
+      --bg:#0f0f12;
+      --card:#0f1720;
+      --accent:#70FFD4;
+      --muted:#98A0B3;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(112,255,212,0.06), transparent),
+                  radial-gradient(900px 600px at 90% 90%, rgba(112,150,255,0.03), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+      padding:48px;
+    }
+
+    /* Container */
+    .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns: 360px 1fr;gap:36px;align-items:start}
+
+    /* Sidebar */
+    .sidebar{
+      position:sticky;top:48px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);padding:28px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+      background: linear-gradient(135deg, var(--accent), #6ea0ff);
+      color:#021024;font-weight:700;font-size:18px;box-shadow: 0 6px 18px rgba(112,255,212,0.07);transform:rotate(-8deg);
+    }
+    h1{font-size:20px;margin:8px 0 0}
+    p.lead{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* contact chips */
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .chip{padding:8px 12px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+    /* nav */
+    nav{display:flex;gap:10px;margin-top:18px}
+    nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px}
+    nav a:hover{color:var(--accent);background:linear-gradient(90deg, rgba(112,255,212,0.03), rgba(110,160,255,0.01))}
+
+    /* Main */
+    .main{min-height:80vh}
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:28px;border-radius:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);
+      display:flex;gap:24px;align-items:center;overflow:hidden;position:relative
+    }
+    .hero .text{flex:1}
+    .kicker{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:0.08em}
+    .title{font-size:34px;margin:10px 0 6px}
+    .subtitle{color:var(--muted);font-size:15px;max-width:60%}
+    .cta{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#6ea0ff);color:#03101a;text-decoration:none;font-weight:700}
+
+    /* hero art */
+    .art{width:220px;height:140px;border-radius:12px;flex-shrink:0;position:relative;overflow:visible}
+    .blob{position:absolute;inset:0;border-radius:12px}
+    .blob svg{width:100%;height:100%;display:block}
+
+    /* Portfolio grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);position:relative;overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .tag{font-size:12px;color:var(--accent);font-weight:700}
+    .card h3{margin:6px 0 0;font-size:15px}
+    .card p{color:var(--muted);font-size:13px;margin:6px 0 0}
+
+    /* hover reveal */
+    .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.35));opacity:0;transition:opacity .35s}
+    .card:hover::after{opacity:1}
+    .card .hover-actions{position:absolute;right:12px;bottom:12px;opacity:0;transform:translateY(8px);transition:all .28s}
+    .card:hover .hover-actions{opacity:1;transform:translateY(0)}
+    .btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;font-size:13px;color:#e6eef8;text-decoration:none}
+
+    /* footer */
+    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr; padding-bottom:40px}
+      .sidebar{position:relative;top:0}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .subtitle{max-width:100%}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+      .art{width:100%;height:140px}
+      .title{font-size:26px}
+    }
+
+    /* micro interactions */
+    :root{--cursor-size:18px}
+    .cursor{position:fixed;left:0;top:0;width:var(--cursor-size);height:var(--cursor-size);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .12s ease, width .12s ease, height .12s ease}
+    .cursor.dot{background:linear-gradient(90deg,var(--accent),#6ea0ff);box-shadow:0 6px 24px rgba(110,160,255,0.08)}
+    .cursor.big{width:60px;height:60px;background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar" aria-label="Profile sidebar">
+      <div class="brand">
+        <div class="logo">CD</div>
+        <div>
+          <h1>Creative Designer</h1>
+          <p class="lead">Branding · UI/UX · Motion — crafting visual languages that sing.</p>
+        </div>
+      </div>
+
+      <div class="chips">
+        <div class="chip">Available for hire</div>
+        <div class="chip">Based in Singapore</div>
+        <div class="chip">10+ years</div>
+      </div>
+
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="margin-top:20px">
+        <strong style="font-size:13px">Skills</strong>
+        <div style="margin-top:8px;color:var(--muted);font-size:13px">Brand Strategy · Art Direction · Prototyping · Motion</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero" role="banner">
+        <div class="text">
+          <div class="kicker">Hello, I'm</div>
+          <div class="title">Alex Rivera — Visual & Experience Designer</div>
+          <div class="subtitle">I design expressive brands, product interfaces and motion systems. I love bold typography, playful details and delightful micro-interactions.</div>
+
+          <a class="cta" href="#work">View portfolio</a>
+        </div>
+
+        <div class="art" aria-hidden="true">
+          <div class="blob">
+            <!-- Hand-drawn blob SVG + abstract shapes -->
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#70FFD4" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#6ea0ff" stop-opacity="0.95" />
+                </linearGradient>
+                <filter id="f1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="20" result="b" />
+                  <feComposite in="SourceGraphic" in2="b" operator="over" />
+                </filter>
+              </defs>
+              <g filter="url(#f1)">
+                <path d="M60,120 C40,40 160,10 260,30 C380,60 420,180 360,240 C310,300 180,320 90,260 C70,240 80,180 60,120Z" fill="url(#g1)" />
+                <circle cx="480" cy="60" r="28" fill="#6ea0ff" opacity="0.18" />
+                <rect x="460" y="110" width="80" height="40" rx="8" fill="#70FFD4" opacity="0.08" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" style="margin-top:20px">
+        <h2 style="margin:0 0 12px;font-size:18px">Selected Work</h2>
+        <div class="grid">
+          <!-- Card 1 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=123" alt="Project image 1"/>
+            <div class="meta">
+              <div>
+                <div class="tag">Branding</div>
+                <h3>Nova Studio — Rebrand</h3>
+                <p>Visual identity and launch campaign for a creative studio.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc" alt="Project image 2"/>
+            <div class="meta">
+              <div>
+                <div class="tag">UI/UX</div>
+                <h3>Pulse — Mobile App</h3>
+                <p>Interaction design and motion for a wellbeing app.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=xyz" alt="Project image 3"/>
+            <div class="meta">
+              <div>
+                <div class="tag">Motion</div>
+                <h3>Echo — Animated Idents</h3>
+                <p>Short motion pieces for social and events.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1494173853739-c21f58b16055?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=456" alt="Project image 4"/>
+            <div class="meta">
+              <div>
+                <div class="tag">Packaging</div>
+                <h3>Bloom — Product Packaging</h3>
+                <p>Labeling and structural packaging design for a boutique brand.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=789" alt="Project image 5"/>
+            <div class="meta">
+              <div>
+                <div class="tag">Art Direction</div>
+                <h3>Atlas — Campaign</h3>
+                <p>Creative direction and photobook for seasonal campaign.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=012" alt="Project image 6"/>
+            <div class="meta">
+              <div>
+                <div class="tag">Web</div>
+                <h3>Arbor — Microsite</h3>
+                <p>Single page experimental product site with interactive scrolling.</p>
+              </div>
+            </div>
+            <div class="hover-actions">
+              <a class="btn-ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <footer id="contact">
+        <div style="margin-top:18px">Want to collaborate? <a href="mailto:hello@example.com" style="color:var(--accent);text-decoration:none">hello@example.com</a></div>
+        <div style="margin-top:12px">© <span id="year"></span> Alex Rivera · Designed with ❤️</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- custom cursor elements -->
+  <div class="cursor dot" id="cursor-dot"></div>
+  <div class="cursor big" id="cursor-big"></div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Cursor interaction
+    const dot = document.getElementById('cursor-dot');
+    const big = document.getElementById('cursor-big');
+    document.addEventListener('mousemove', (e)=>{
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+      big.style.left = e.clientX + 'px';
+      big.style.top = e.clientY + 'px';
+    });
+    // enlarge on interactive elements
+    const interactives = document.querySelectorAll('a, .btn-ghost, button');
+    interactives.forEach(el=>{
+      el.addEventListener('mouseenter', ()=>{ dot.style.transform='translate(-50%,-50%) scale(1.6)'; big.style.transform='translate(-50%,-50%) scale(1.02)'; big.style.opacity='0.9'; });
+      el.addEventListener('mouseleave', ()=>{ dot.style.transform='translate(-50%,-50%) scale(1)'; big.style.transform='translate(-50%,-50%) scale(1)'; big.style.opacity='1'; });
+    });
+
+    // Simple lazy image loading fallback (progressive reveal)
+    const cards = document.querySelectorAll('.card');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('revealed'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.06});
+    cards.forEach(c=>io.observe(c));
+
+    // keyboard shortcut: press P to focus first portfolio item
+    document.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase()==='p'){
+        const first = document.querySelector('.card a') || document.querySelector('.card .btn-ghost');
+        if(first) first.focus();
+      }
+    });
+  </script>
+</body>
+</html>
